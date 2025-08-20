@@ -10,6 +10,9 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 import com.arhizmei.students.Data.DatabaseHandler;
+import com.arhizmei.students.Model.Student;
+
+import java.util.List;
 
 public class MainActivity extends AppCompatActivity {
 
@@ -24,6 +27,18 @@ public class MainActivity extends AppCompatActivity {
             return insets;
         });
         DatabaseHandler databaseHandler = new DatabaseHandler(this);
-        Log.d("student", String.valueOf(databaseHandler.get))
+        Log.d("student", String.valueOf(databaseHandler.getStudentsCount()));
+
+        databaseHandler.addStudent(new Student(1,"Oxford", "Dubod", "Vasil",4.5));
+        databaseHandler.addStudent(new Student(2,"Oxford", "Turov", "Vados",3.5));
+        databaseHandler.addStudent(new Student(3,"Oxford", "Durov", "Gados",4.7));
+
+
+        List<Student> studentList = databaseHandler.getAllStudents();
+
+        for (Student student: studentList){
+            Log.d("student", "ID " + student.getId() + " name " + student.getName() +
+                    ", surname" + student.getSurname());
+        }
     }
 }

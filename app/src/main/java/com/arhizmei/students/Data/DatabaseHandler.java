@@ -24,11 +24,11 @@ public class DatabaseHandler extends SQLiteOpenHelper {
     @Override
     public void onCreate(SQLiteDatabase sqLiteDatabase) {
         String CREATE_STUDENTS_TABLE = "CREATE TABLE "
-                + Util.TABLE_NAME + "("
+                + Util.TABLE_NAME + " ( "
                 + Util.KEY_ID + " INTEGER PRIMARY KEY, "
-                + Util.KEY_FACULTY + " TEXT"
-                + Util.KEY_SURNAME + " TEXT"
-                + Util.KEY_NAME + " TEXT"
+                + Util.KEY_FACULTY + " TEXT,"
+                + Util.KEY_SURNAME + " TEXT,"
+                + Util.KEY_NAME + " TEXT,"
                 + Util.KEY_AVERAGE_SCORE + " TEXT"
                 + ")";
         sqLiteDatabase.execSQL(CREATE_STUDENTS_TABLE);
